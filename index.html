@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kredi Risk İzleme – Mashup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SOL PREMIUM MENÜ -->
+    <aside class="sidebar">
+
+      <header class="sidebar-header">
+        <div class="app-title">Kredi Risk İzleme</div>
+        <div class="app-subtitle">Dashboard</div>
+
+        <!-- Kullanıcı adı burada görünecek -->
+        <div class="user-greeting" id="userGreeting">Merhaba...</div>
+      </header>
+
+      <div class="sidebar-sections">
+
+        <!-- BANKAMIZ -->
+        <section class="section section-open">
+          <button class="section-header" data-section="bankamiz">
+            <span class="section-icon">🏦</span>
+            <span class="section-text">
+              <span class="section-title">Bankamız</span>
+              <span class="section-caption">Karşılaştırmalar</span>
+            </span>
+            <span class="section-chevron">⌃</span>
+          </button>
+          <div class="section-body" id="group-bankamiz"></div>
+        </section>
+
+        <!-- KREDİ RİSK İZLEME -->
+        <section class="section">
+          <button class="section-header" data-section="izleme">
+            <span class="section-icon">📊</span>
+            <span class="section-text">
+              <span class="section-title">Kredi Risk İzleme</span>
+              <span class="section-caption">Günlük / Haftalık</span>
+            </span>
+            <span class="section-chevron">⌃</span>
+          </button>
+          <div class="section-body" id="group-izleme"></div>
+        </section>
+
+        <!-- HUKUK -->
+        <section class="section">
+          <button class="section-header" data-section="hukuk">
+            <span class="section-icon">⚖️</span>
+            <span class="section-text">
+              <span class="section-title">Hukuk</span>
+              <span class="section-caption">Dava & Süreç</span>
+            </span>
+            <span class="section-chevron">⌃</span>
+          </button>
+          <div class="section-body" id="group-hukuk"></div>
+        </section>
+
+        <!-- ANALİZLER -->
+        <section class="section">
+          <button class="section-header" data-section="analizler">
+            <span class="section-icon">📁</span>
+            <span class="section-text">
+              <span class="section-title">Gecikme – Yİ – TOA Analizleri</span>
+              <span class="section-caption">Detaylı Raporlar</span>
+            </span>
+            <span class="section-chevron">⌃</span>
+          </button>
+          <div class="section-body" id="group-analizler"></div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- SAĞ TARAF QLIK ALANI -->
+    <main class="content">
+      <div class="content-inner">
+        <h1 id="page-title">Hoş geldiniz</h1>
+        <p id="page-subtitle">Soldaki menüden bir modül seçin</p>
+
+        <!-- Qlik sheet buraya gelecektir -->
+        <div id="qlik-container" style="margin-top:24px;"></div>
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- QLIK API -->
+  <script src="/resources/assets/external/requirejs/require.js"></script>
+
+  <script>
+    var config = {
+      host: window.location.hostname,
+      prefix: "/",
+      port: window.location.port,
+      isSecure: window.location.protocol === "https:"
+    };
+
+    require.config({
+      baseUrl:
+        (config.isSecure ? "https://" : "http://") +
+        config.host +
+        (config.port ? ":" + config.port : "") +
+        config.prefix +
+        "resources"
+    });
+
+    require(["js/qlik"], function(qlik) {
+      // APP ID BURAYA GELECEK
+      var app = qlik.openApp("APP_ID_HERE", config);
+      window.qlikApp = app;
+
+      initPremiumMenu(app, qlik, config);
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
